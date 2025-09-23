@@ -1,4 +1,4 @@
-export type Gst = 12 | 18 | 28
+export type Gst = 5 | 12 | 18
 
 export type Party = {
     name: string
@@ -29,13 +29,13 @@ export type Bill = {
 export type Total = {
     sum: number
     // amout of tax that each bracket amounts to
+    gst5: number
     gst12: number
     gst18: number
-    gst28: number
     // principal amount that is taxable in each bracket
+    total5: number
     total12: number
     total18: number
-    total28: number
 }
 
 export type HsnTotal = {

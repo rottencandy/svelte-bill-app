@@ -80,7 +80,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -89,7 +89,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -98,7 +98,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -107,7 +107,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -116,7 +116,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -305,7 +305,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -314,7 +314,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -323,7 +323,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -332,7 +332,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",
@@ -341,7 +341,7 @@ export const mockItems: Item[] = [
         quantity: 1,
         unit: "",
         rate: 10,
-        gst: 28,
+        gst: 5,
     },
     {
         particulars: "test",

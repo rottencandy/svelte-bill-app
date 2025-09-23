@@ -316,12 +316,12 @@ export const fillTotalsSection = (
 ) => {
     const {
         sum: subtotal,
+        gst5,
         gst12,
         gst18,
-        gst28,
+        total5,
         total12,
         total18,
-        total28,
     } = total
 
     sheet.mergeCells("I40:J40")
@@ -361,17 +361,17 @@ export const fillTotalsSection = (
 
     if (igst) {
         // IGST uses only 1 row per Tax %
-        if (gst28 !== 0) {
+        if (gst5 !== 0) {
             sheet.mergeCells("G41:H41")
-            sheet.getCell("G41").value = total28.toFixed(2)
+            sheet.getCell("G41").value = total5.toFixed(2)
             sheet.getCell("G41").style = DETAIL_RIGHT_FMT
 
             sheet.mergeCells("I41:J41")
-            sheet.getCell("I41").value = " 28% IGST"
+            sheet.getCell("I41").value = " 5% IGST"
             sheet.getCell("I41").style = DETAIL_FMT
 
             sheet.mergeCells("K41:L41")
-            sheet.getCell("K41").value = gst28.toFixed(2)
+            sheet.getCell("K41").value = gst5.toFixed(2)
             sheet.getCell("K41").style = DETAIL_RIGHT_FMT
         }
 
@@ -404,9 +404,9 @@ export const fillTotalsSection = (
         }
     } else {
         // Non IGST uses normal 2 rows per tax %
-        if (gst28 !== 0) {
-            const t14 = total28 / 2
-            const st = gst28 / 2
+        if (gst5 !== 0) {
+            const t14 = total5 / 2
+            const st = gst5 / 2
 
             sheet.mergeCells("G45:H45")
             sheet.getCell("G45").value = t14.toFixed(2)
@@ -417,11 +417,11 @@ export const fillTotalsSection = (
             sheet.getCell("G46").style = DETAIL_RIGHT_FMT
 
             sheet.mergeCells("I45:J45")
-            sheet.getCell("I45").value = "14% CGST"
+            sheet.getCell("I45").value = "2.5% CGST"
             sheet.getCell("I45").style = DETAIL_FMT
 
             sheet.mergeCells("I46:J46")
-            sheet.getCell("I46").value = "14% SGST"
+            sheet.getCell("I46").value = "2.5% SGST"
             sheet.getCell("I46").style = DETAIL_FMT
 
             sheet.mergeCells("K45:L45")

@@ -38,7 +38,7 @@
     const total = $derived(calculateTotal(items))
 
     const finalTotal = $derived(
-        total.sum + total.gst12 + total.gst18 + total.gst28 + otherAmount,
+        total.sum + total.gst5 + total.gst12 + total.gst18 + otherAmount,
     )
 
     const fillTempFile = () =>

@@ -207,9 +207,9 @@
         name="gst"
         bind:value={currentItem.gst}
     >
+        <option value={5}>5</option>
         <option value={12}>12</option>
         <option value={18}>18</option>
-        <option value={28}>28</option>
     </select>
     <div class="p-1">{currentTotal}</div>
     <button
