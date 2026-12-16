@@ -84,13 +84,8 @@ export const fillDataToTempFile = async (
     return workbook
 }
 
-function bufferToArrayBuffer(buffer: Buffer) {
-    const arrayBuffer = new ArrayBuffer(buffer.length)
-    const view = new Uint8Array(arrayBuffer)
-    for (let i = 0; i < buffer.length; ++i) {
-        view[i] = buffer[i]
-    }
-    return view
+function bufferToArrayBuffer(buffer: ArrayBuffer) {
+    return new Uint8Array(buffer)
 }
 
 const duplicateSheet = (

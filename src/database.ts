@@ -127,12 +127,14 @@ export const setHsn = (db: Database, name: string, hsn?: string): void => {
     )
 }
 
-export const incrementSavename = (): void =>
-    writeFileSync(savenamePath, (getInvoiceNo() + 1).toString())
+export const setInvoiceNo = (invoiceNo: number): void =>
+    writeFileSync(savenamePath, invoiceNo.toString())
+
+export const incrementSavename = (): void => setInvoiceNo(getInvoiceNo() + 1)
 
 /** Opens the database, creating the file and tables if it does not exist */
 export const initSqlDb = async (): Promise<Database> => {
-    const sql = await initSqlJs({ wasmBinary: sqlWasm })
+    const sql = await initSqlJs({ wasmBinary: sqlWasm.slice().buffer })
     if (existsSync(sqliteDbPath)) {
         return new sql.Database(readFileSync(sqliteDbPath))
     }

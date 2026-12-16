@@ -1,5 +1,5 @@
-import type { Bill, Party } from "src/types"
-import { dateToString } from "src/util"
+import type { Bill, Party } from "../types"
+import { dateToString } from "../util"
 
 export const TITLE_DATA = "POPULAR ENTERPRISE"
 export const SUBTITLE_DATA =

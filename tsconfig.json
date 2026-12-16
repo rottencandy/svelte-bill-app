@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "target": "es2022",
+    "types": ["node", "nw.js"],
     "noEmit": true,
     "skipLibCheck": true,
     "sourceMap": true,
