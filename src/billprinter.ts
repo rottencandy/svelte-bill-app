@@ -77,7 +77,7 @@ export const fillDataToTempFile = async (
         }
     }
 
-    const buffer = (await workbook.xlsx.writeBuffer()) as Buffer
+    const buffer = await workbook.xlsx.writeBuffer()
     fs.writeFileSync(TEMPORARY_FILE_PATH, bufferToArrayBuffer(buffer))
     console.log("Temporary file saved successfully")
     return workbook
@@ -135,7 +135,7 @@ export const saveTempToFile = async (
 
     fs.writeFileSync(
         path.join(BILLS_PATH, `${fileName}.xlsx`),
-        bufferToArrayBuffer((await workbook.xlsx.writeBuffer()) as Buffer),
+        bufferToArrayBuffer(await workbook.xlsx.writeBuffer()),
     )
     console.log(`${fileName}.xlsx saved successfully`)
 }
@@ -188,7 +188,7 @@ export const saveTempFileAndSchedulePrintJob = async (
     // save file
     fs.writeFileSync(
         filePath,
-        bufferToArrayBuffer((await workbook.xlsx.writeBuffer()) as Buffer),
+        bufferToArrayBuffer(await workbook.xlsx.writeBuffer()),
     )
     console.log(`${fileName}.xlsx saved successfully. Starting print job...`)
     // finally, schedule print job
@@ -206,7 +206,7 @@ export const cleanupTempFiles = () => {
 }
 
 const sendPrintJob = async (filePath: string) => {
-    return new Promise<void>((resolve) => {
+    return new Promise<void>((resolve, reject) => {
         // Spawn a new process to run the Python script
         const pythonProcess = spawn("py", ["print_bill.py", filePath])
 
@@ -223,6 +223,9 @@ const sendPrintJob = async (filePath: string) => {
         // Handle process exit
         pythonProcess.on("close", (code) => {
             console.log(`Script exited with code ${code}`)
+            if (code) {
+                reject("Failed!")
+            }
             resolve()
         })
     })
