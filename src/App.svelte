@@ -21,6 +21,7 @@
     } from "./database"
     import { calculateTotal } from "./util"
     import { VERSION } from "./const"
+    import { BILL_TITLE_DATA, TITLE_DATA } from "./excel/data"
     import { onMount } from "svelte"
     import type { Database } from "sql.js"
 
@@ -170,7 +171,7 @@
             class:hidden={activeTab !== "bill"}
         >
             <h1 class="text-2xl font-bold text-center bg-green-200 p-2 mb-4">
-                TAX INVOICE
+                {TITLE_DATA} - {BILL_TITLE_DATA}
             </h1>
 
             <div class="flex mb-6 gap-4">
