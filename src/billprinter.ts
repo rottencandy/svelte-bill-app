@@ -119,6 +119,14 @@ const duplicateSheet = (
     return newWorksheet
 }
 
+/** Returns true if the file doesn't exist, or the user agrees to overwrite it */
+const confirmOverwrite = (filePath: string) =>
+    !fs.existsSync(filePath) ||
+    confirm(
+        `"${path.basename(filePath)}" already exists. Do you want to overwrite it?`,
+    )
+
+/** @returns `false` if the user declined to overwrite an existing file */
 export const saveTempToFile = async (
     /** the workbook */
     workbook: Workbook,
@@ -127,15 +135,20 @@ export const saveTempToFile = async (
     /** file name to save as, without extension */
     fileName: string,
 ) => {
+    const filePath = path.join(BILLS_PATH, `${fileName}.xlsx`)
+    if (!confirmOverwrite(filePath)) return false
+
     workbook.eachSheet((sheet) => writeCopyNameToSheet(sheet, copyName))
 
     fs.writeFileSync(
-        path.join(BILLS_PATH, `${fileName}.xlsx`),
+        filePath,
         bufferToArrayBuffer(await workbook.xlsx.writeBuffer()),
     )
     console.log(`${fileName}.xlsx saved successfully`)
+    return true
 }
 
+/** @returns `false` if the user declined to overwrite an existing file */
 export const saveTempFileAndSchedulePrintJob = async (
     /** the workbook */
     workbook: Workbook,
@@ -144,6 +157,9 @@ export const saveTempFileAndSchedulePrintJob = async (
     /** file name to save as, without extension */
     fileName: string,
 ) => {
+    const filePath = path.join(BILLS_PATH, `${fileName}.xlsx`)
+    if (!confirmOverwrite(filePath)) return false
+
     // add extra copies as needed to temporary file
     switch (copies) {
         case 1:
@@ -180,7 +196,6 @@ export const saveTempFileAndSchedulePrintJob = async (
             })
             break
     }
-    const filePath = path.join(BILLS_PATH, `${fileName}.xlsx`)
     // save file
     fs.writeFileSync(
         filePath,
@@ -189,6 +204,7 @@ export const saveTempFileAndSchedulePrintJob = async (
     console.log(`${fileName}.xlsx saved successfully. Starting print job...`)
     // finally, schedule print job
     await sendPrintJob(filePath)
+    return true
 }
 
 export const cleanupTempFiles = () => {

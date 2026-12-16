@@ -71,11 +71,12 @@
 
     const handlePrint = async (copies: 1 | 2 | 3) => {
         const wb = await fillTempFile()
-        await saveTempFileAndSchedulePrintJob(
+        const saved = await saveTempFileAndSchedulePrintJob(
             wb,
             copies,
             `${billDetails.invoice}`,
         )
+        if (!saved) return
         incrementSavename()
         saveSqlDb(db)
         cleanupTempFiles()
@@ -85,7 +86,12 @@
 
     const handleSave = async () => {
         const wb = await fillTempFile()
-        await saveTempToFile(wb, "Original Copy", `${billDetails.invoice}`)
+        const saved = await saveTempToFile(
+            wb,
+            "Original Copy",
+            `${billDetails.invoice}`,
+        )
+        if (!saved) return
         incrementSavename()
         saveSqlDb(db)
         cleanupTempFiles()
