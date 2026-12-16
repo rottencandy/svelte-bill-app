@@ -2,6 +2,15 @@ import { htmlPlugin } from "@craftamap/esbuild-plugin-html"
 import sveltePlugin from "esbuild-svelte"
 import tailwindPlugin from "esbuild-plugin-tailwindcss"
 import esbuild from "esbuild"
+import { execSync } from "child_process"
+
+function commitSha() {
+    try {
+        return execSync("git rev-parse --short HEAD").toString().trim()
+    } catch {
+        return "unknown"
+    }
+}
 
 const ctx = await esbuild.context({
     entryPoints: ["src/main.ts", "src/app.ts", "src/global.css"],
@@ -19,6 +28,7 @@ const ctx = await esbuild.context({
         "crypto",
     ],
     outdir: "app",
+    define: { __COMMIT_SHA__: JSON.stringify(commitSha()) },
     loader: { ".png": "dataurl", ".wasm": "binary" },
     assetNames: "[name]",
     plugins: [

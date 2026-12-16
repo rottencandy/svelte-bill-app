@@ -7,4 +7,4 @@ export const BASEPATH = existsSync(path.join(exeDir, "package.nw"))
     ? exeDir
     : "."
 export const MAX_ITEMS_IN_PAGE = 25
-export const VERSION = "0.0.2"
+export const VERSION = __COMMIT_SHA__
