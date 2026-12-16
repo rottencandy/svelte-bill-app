@@ -19,7 +19,7 @@ const ctx = await esbuild.context({
         "crypto",
     ],
     outdir: "app",
-    loader: { ".png": "dataurl" },
+    loader: { ".png": "dataurl", ".wasm": "binary" },
     assetNames: "[name]",
     plugins: [
         htmlPlugin({

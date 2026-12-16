@@ -5,11 +5,12 @@ import win32com.client as win32
 from openpyxl import load_workbook
 from argparse import ArgumentParser
 
-BASEPATH = 'D:\\svelte-bill-app'
+BASEPATH = os.path.dirname(os.path.abspath(__file__))
 
 def print_file(filepath):
-    wob = load_workbook(filepath)
-    fullpath = BASEPATH + '\\' + filepath
+    # Excel COM requires an absolute path
+    fullpath = os.path.normpath(os.path.join(BASEPATH, filepath))
+    wob = load_workbook(fullpath)
 
     # wake up the excel application
     excel_app = win32.gencache.EnsureDispatch('Excel.Application')

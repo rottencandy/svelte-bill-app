@@ -78,6 +78,7 @@ export const fillDataToTempFile = async (
     }
 
     const buffer = await workbook.xlsx.writeBuffer()
+    fs.mkdirSync(BILLS_PATH, { recursive: true })
     fs.writeFileSync(TEMPORARY_FILE_PATH, bufferToArrayBuffer(buffer))
     console.log("Temporary file saved successfully")
     return workbook

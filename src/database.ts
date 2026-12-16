@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs"
 import path from "path"
 import initSqlJs, { type BindParams, type Database } from "sql.js"
+import sqlWasm from "sql.js/dist/sql-wasm-browser.wasm"
 import { BASEPATH } from "./const"
 
 const baseDbPath = path.join(BASEPATH, "__database__")
@@ -131,9 +132,7 @@ export const incrementSavename = (): void =>
 
 /** Opens the database, creating the file and tables if it does not exist */
 export const initSqlDb = async (): Promise<Database> => {
-    const sql = await initSqlJs({
-        locateFile: (file) => `./node_modules/sql.js/dist/${file}`,
-    })
+    const sql = await initSqlJs({ wasmBinary: sqlWasm })
     if (existsSync(sqliteDbPath)) {
         return new sql.Database(readFileSync(sqliteDbPath))
     }
