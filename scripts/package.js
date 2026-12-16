@@ -20,6 +20,4 @@ writeFileSync(
         4,
     ),
 )
-cpSync("print_bill.py", "dist/print_bill.py")
-
 console.log("Packaged into dist/")

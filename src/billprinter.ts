@@ -286,28 +286,42 @@ const convertToPdf = (xlsxPath: string) => {
     })
 }
 
+const EXCEL_PRINT_SCRIPT = `
+$ErrorActionPreference = 'Stop'
+$excel = New-Object -ComObject Excel.Application
+$excel.Visible = $false
+$excel.DisplayAlerts = $false
+try {
+    $wb = $excel.Workbooks.Open($env:XLSX_PATH)
+    $wb.Worksheets.PrintOut()
+    $wb.Close($false)
+} finally {
+    $excel.Quit()
+    [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($excel)
+}
+`
+
+/** Prints every sheet of an xlsx file to the default printer via Excel */
 const sendPrintJob = async (filePath: string) => {
+    const child = spawn(
+        "powershell",
+        ["-NoProfile", "-NonInteractive", "-Command", EXCEL_PRINT_SCRIPT],
+        {
+            env: {
+                ...process.env,
+                // Excel COM requires absolute paths
+                XLSX_PATH: path.resolve(BASEPATH, filePath),
+            },
+            windowsHide: true,
+        },
+    )
+
     return new Promise<void>((resolve, reject) => {
-        // Spawn a new process to run the Python script
-        const pythonProcess = spawn("py", ["print_bill.py", filePath], {
-            cwd: BASEPATH,
+        child.stderr.on("data", (data) => {
+            console.error(`Print error: ${data}`)
         })
-
-        // Handle output from the Python script
-        pythonProcess.stdout.on("data", (data: string) => {
-            console.log(`Script Output: ${data}`)
-        })
-
-        // Handle errors from the Python script
-        pythonProcess.stderr.on("data", (data) => {
-            console.error(`Script Error: ${data}`)
-        })
-
-        pythonProcess.on("error", reject)
-
-        // Handle process exit
-        pythonProcess.on("close", (code) => {
-            console.log(`Script exited with code ${code}`)
+        child.on("error", reject)
+        child.on("close", (code) => {
             if (code) {
                 reject(new Error(`Print script exited with code ${code}`))
             } else {
