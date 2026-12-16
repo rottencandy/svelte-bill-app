@@ -1,15 +1,15 @@
 import type { Bill, Party } from "../types"
 import { dateToString } from "../util"
 
-export const TITLE_DATA = "POPULAR ENTERPRISE"
+export const TITLE_DATA = "INDIAN PLASTIC INDUSTRIES"
 export const SUBTITLE_DATA =
-    "Dealers in : PVC Agricultural Pipes, PVC Hose Pipes, Pipe Fittings, Hardware Materials & Greases"
+    "Manufacturers of all kinds of complimentary bags, specially in school, college bags and seminar bags."
 
 export const SUBTITLE_ADDRESS_DATA =
-    "176/2, SADAR PATRAPPA ROAD, BANGALORE-560 002"
-export const GSTIN_DATA = "GSTIN: 29AKRPB0864E1Z4"
+    "#26 2nd Floor, 3rd Cross, J.M. Lane, Balepet, Bangalore-560 053"
+export const GSTIN_DATA = "GSTIN : 29AFDPZ9565P1Z2"
 
-export const PH_DATA = "Ph: 41140838\nMob: 9886258876"
+export const PH_DATA = "Ph : 080 22259954\nMob : 9886700044"
 
 export const BILL_TITLE_DATA = "TAX INVOICE"
 
@@ -20,7 +20,7 @@ export const TNC_DATA = `1. We are not responsible for loss or damage in transit
 3. Our responsibility ceases as soon as the goods leave our premises.
 4. Goods once sold cannot be taken back or exchanged.`
 
-export const SIGNATORY_DATA = `POPULAR ENTERPRISE
+export const SIGNATORY_DATA = `INDIAN PLASTIC INDUSTRIES
 
 
 

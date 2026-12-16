@@ -19,10 +19,10 @@ import {
     TNC_FMT,
 } from "./styles"
 import {
-    BANK_LINE_1,
-    BANK_LINE_2,
-    BANK_LINE_3,
-    BANK_LINE_4,
+    //BANK_LINE_1,
+    //BANK_LINE_2,
+    //BANK_LINE_3,
+    //BANK_LINE_4,
     BILL_TITLE_DATA,
     getBillDetails,
     getCopyName,
@@ -129,21 +129,21 @@ export const applyBaseLayout = (
 
     // Static bill info at bottom
     // Bank
-    sheet.mergeCells("A45:F45")
-    sheet.getCell("A45").value = BANK_LINE_1
-    sheet.getCell("A45").style = DETAIL_FMT
+    //sheet.mergeCells("A45:F45")
+    //sheet.getCell("A45").value = BANK_LINE_1
+    //sheet.getCell("A45").style = DETAIL_FMT
 
-    sheet.mergeCells("A46:F46")
-    sheet.getCell("A46").value = BANK_LINE_2
-    sheet.getCell("A46").style = DETAIL_FMT
+    //sheet.mergeCells("A46:F46")
+    //sheet.getCell("A46").value = BANK_LINE_2
+    //sheet.getCell("A46").style = DETAIL_FMT
 
-    sheet.mergeCells("A47:F47")
-    sheet.getCell("A47").value = BANK_LINE_3
-    sheet.getCell("A47").style = DETAIL_FMT
+    //sheet.mergeCells("A47:F47")
+    //sheet.getCell("A47").value = BANK_LINE_3
+    //sheet.getCell("A47").style = DETAIL_FMT
 
-    sheet.mergeCells("A48:F48")
-    sheet.getCell("A48").value = BANK_LINE_4
-    sheet.getCell("A48").style = DETAIL_FMT
+    //sheet.mergeCells("A48:F48")
+    //sheet.getCell("A48").value = BANK_LINE_4
+    //sheet.getCell("A48").style = DETAIL_FMT
 
     // T & C
     sheet.mergeCells(50, 1, 54, 6)

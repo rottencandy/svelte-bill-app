@@ -16,7 +16,7 @@
 
     let element: HTMLDialogElement
 
-    let copies = $state<1 | 2 | 3>(3)
+    let copies = $state<1 | 2 | 3>(1)
 
     const { totalPages } = $derived(calculatePages(items))
 
