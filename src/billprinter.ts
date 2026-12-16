@@ -209,7 +209,9 @@ export const cleanupTempFiles = () => {
 const sendPrintJob = async (filePath: string) => {
     return new Promise<void>((resolve, reject) => {
         // Spawn a new process to run the Python script
-        const pythonProcess = spawn("py", ["print_bill.py", filePath])
+        const pythonProcess = spawn("py", ["print_bill.py", filePath], {
+            cwd: BASEPATH,
+        })
 
         // Handle output from the Python script
         pythonProcess.stdout.on("data", (data: string) => {

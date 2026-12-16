@@ -1,5 +1,10 @@
-// TODO is this the best way to get dir path?
-const __dirname = "."
-export const BASEPATH = __dirname
+import { existsSync } from "fs"
+import path from "path"
+
+// packaged builds keep their data next to the exe; dev runs use the working directory
+const exeDir = path.dirname(process.execPath)
+export const BASEPATH = existsSync(path.join(exeDir, "package.nw"))
+    ? exeDir
+    : "."
 export const MAX_ITEMS_IN_PAGE = 25
 export const VERSION = "0.0.2"
