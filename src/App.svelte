@@ -6,6 +6,7 @@
     import Total from "./Total.svelte"
     import PrintDialog from "./PrintDialog.svelte"
     import Settings from "./Settings.svelte"
+    import Notifications from "./Notifications.svelte"
     import {
         cleanupTempFiles,
         fillDataToTempFile,
@@ -100,9 +101,6 @@
             cleanupTempFiles()
             resetAppState()
             printDialogElement?.close()
-        } catch (err) {
-            console.error(err)
-            alert(`Failed to save bill: ${err}`)
         } finally {
             saving = false
         }
@@ -214,6 +212,8 @@
         <div class="text-gray-500 text-right">{VERSION}</div>
     </main>
 {/if}
+
+<Notifications />
 
 <style>
 </style>

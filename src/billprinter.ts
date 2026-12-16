@@ -303,13 +303,16 @@ const sendPrintJob = async (filePath: string) => {
             console.error(`Script Error: ${data}`)
         })
 
+        pythonProcess.on("error", reject)
+
         // Handle process exit
         pythonProcess.on("close", (code) => {
             console.log(`Script exited with code ${code}`)
             if (code) {
-                reject("Failed!")
+                reject(new Error(`Print script exited with code ${code}`))
+            } else {
+                resolve()
             }
-            resolve()
         })
     })
 }
