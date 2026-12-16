@@ -5,6 +5,7 @@
     import Items from "./Items.svelte"
     import Total from "./Total.svelte"
     import PrintDialog from "./PrintDialog.svelte"
+    import Settings from "./Settings.svelte"
     import {
         cleanupTempFiles,
         fillDataToTempFile,
@@ -26,6 +27,12 @@
     let billDetailsElement = $state<BillDetails>()
     let ctx = $state.raw<Context>()
     let db: Database
+
+    const tabs = [
+        { id: "bill", label: "New Bill" },
+        { id: "settings", label: "Settings" },
+    ] as const
+    let activeTab = $state<(typeof tabs)[number]["id"]>("bill")
 
     let partyDetails = $state<Party>({
         name: "",
@@ -123,7 +130,32 @@
 
 {#if ctx !== undefined}
     <main>
-        <div class="container mx-auto p-4 max-w-6xl">
+        <nav class="container mx-auto px-4 pt-4 max-w-6xl flex gap-1 border-b">
+            {#each tabs as tab (tab.id)}
+                <button
+                    onclick={() => (activeTab = tab.id)}
+                    class="px-4 py-2 rounded-t border border-b-0 -mb-px {activeTab ===
+                    tab.id
+                        ? 'bg-white font-bold'
+                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}"
+                >
+                    {tab.label}
+                </button>
+            {/each}
+        </nav>
+
+        {#if activeTab === "settings"}
+            <div class="container mx-auto p-4 max-w-6xl">
+                <Settings
+                    onsave={(invoiceNo) => (billDetails.invoice = invoiceNo)}
+                />
+            </div>
+        {/if}
+
+        <div
+            class="container mx-auto p-4 max-w-6xl"
+            class:hidden={activeTab !== "bill"}
+        >
             <h1 class="text-2xl font-bold text-center bg-green-200 p-2 mb-4">
                 TAX INVOICE
             </h1>
