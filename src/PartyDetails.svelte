@@ -6,7 +6,7 @@
         getPartyDetails,
         setPartyDetails,
     } from "./database"
-    import { onMount } from "svelte"
+    import { onMount, untrack } from "svelte"
     import autocomplete from "autocompleter"
 
     let {
@@ -16,7 +16,8 @@
     }: { party: Party; onautofill: () => void; ctx: Context } = $props()
 
     let pvtField: HTMLInputElement
-    const db = ctx.db
+    // ctx is set once before mount and never changes, so no reactivity is needed
+    const db = untrack(() => ctx.db)
     const nameFilter = createPvtFilter(db)
 
     const handlePvtBlur: FocusEventHandler<HTMLInputElement> = (e) => {

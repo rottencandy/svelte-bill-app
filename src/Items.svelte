@@ -8,11 +8,12 @@
         createItemFilter,
         getItemHsn,
     } from "./database"
-    import { onMount } from "svelte"
+    import { onMount, untrack } from "svelte"
 
     let { ctx, items = $bindable() }: { ctx: Context; items: Item[] } = $props()
 
-    const db = ctx.db
+    // ctx is set once before mount and never changes, so no reactivity is needed
+    const db = untrack(() => ctx.db)
 
     let nameField: HTMLInputElement
     let sizeField: HTMLInputElement
