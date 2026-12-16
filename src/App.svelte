@@ -51,6 +51,7 @@
     let items = $state<Item[]>([])
     let useIGST = $state(false)
     let otherAmount = $state(0)
+    let saving = $state(false)
 
     const total = $derived(calculateTotal(items))
 
@@ -85,18 +86,26 @@
     }
 
     const handleSave = async () => {
-        const wb = await fillTempFile()
-        const saved = await saveTempToFile(
-            wb,
-            "Original Copy",
-            `${billDetails.invoice}`,
-        )
-        if (!saved) return
-        incrementSavename()
-        saveSqlDb(db)
-        cleanupTempFiles()
-        resetAppState()
-        printDialogElement?.close()
+        saving = true
+        try {
+            const wb = await fillTempFile()
+            const saved = await saveTempToFile(
+                wb,
+                "Original Copy",
+                `${billDetails.invoice}`,
+            )
+            if (!saved) return
+            incrementSavename()
+            saveSqlDb(db)
+            cleanupTempFiles()
+            resetAppState()
+            printDialogElement?.close()
+        } catch (err) {
+            console.error(err)
+            alert(`Failed to save bill: ${err}`)
+        } finally {
+            saving = false
+        }
     }
 
     const printBill = () => {
@@ -197,6 +206,7 @@
             <PrintDialog
                 bind:this={printDialogElement}
                 {items}
+                {saving}
                 onSave={handleSave}
                 onPrint={handlePrint}
             />

@@ -145,6 +145,8 @@ export const saveTempToFile = async (
         bufferToArrayBuffer(await workbook.xlsx.writeBuffer()),
     )
     console.log(`${fileName}.xlsx saved successfully`)
+    const pdfPath = await convertToPdf(filePath)
+    nw.Shell.openItem(pdfPath)
     return true
 }
 
@@ -214,6 +216,73 @@ export const cleanupTempFiles = () => {
         } else {
             console.log("successfully deleted temp file.")
         }
+    })
+}
+
+// paths are passed through env vars to avoid quoting issues in the -Command string
+const EXCEL_EXPORT_PDF_SCRIPT = `
+$ErrorActionPreference = 'Stop'
+$excel = New-Object -ComObject Excel.Application
+$excel.Visible = $false
+$excel.DisplayAlerts = $false
+try {
+    $wb = $excel.Workbooks.Open($env:XLSX_PATH)
+    $wb.ExportAsFixedFormat(0, $env:PDF_PATH)
+    $wb.Close($false)
+} finally {
+    $excel.Quit()
+    [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($excel)
+}
+`
+
+/** Converts an xlsx file to a pdf next to it, using Excel on Windows and LibreOffice elsewhere */
+const convertToPdf = (xlsxPath: string) => {
+    // Excel COM requires absolute paths
+    const absXlsx = path.resolve(xlsxPath)
+    const outDir = path.dirname(absXlsx)
+    const pdfPath = path.join(outDir, `${path.parse(absXlsx).name}.pdf`)
+
+    const child =
+        process.platform === "win32"
+            ? spawn(
+                  "powershell",
+                  [
+                      "-NoProfile",
+                      "-NonInteractive",
+                      "-Command",
+                      EXCEL_EXPORT_PDF_SCRIPT,
+                  ],
+                  {
+                      env: {
+                          ...process.env,
+                          XLSX_PATH: absXlsx,
+                          PDF_PATH: pdfPath,
+                      },
+                      windowsHide: true,
+                  },
+              )
+            : spawn("soffice", [
+                  "--headless",
+                  "--convert-to",
+                  "pdf",
+                  "--outdir",
+                  outDir,
+                  absXlsx,
+              ])
+
+    return new Promise<string>((resolve, reject) => {
+        child.stderr.on("data", (data) => {
+            console.error(`PDF conversion error: ${data}`)
+        })
+        child.on("error", reject)
+        child.on("close", (code) => {
+            if (code) {
+                reject(new Error(`PDF conversion exited with code ${code}`))
+            } else {
+                console.log(`Saved ${pdfPath}`)
+                resolve(pdfPath)
+            }
+        })
     })
 }
 
