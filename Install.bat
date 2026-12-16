@@ -39,11 +39,5 @@ if errorlevel 8 (
     exit /b 1
 )
 
-copy /Y "%SRC%\print_bill.py" "%DEST%\print_bill.py" >nul || (
-    echo Failed to copy print_bill.py
-    pause
-    exit /b 1
-)
-
 echo Installed to %DEST%
 pause
